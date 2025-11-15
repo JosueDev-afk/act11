@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <style>
+        body { font-family: system-ui, sans-serif; margin: 2rem; }
+        .card { border: 1px solid #e5e7eb; border-radius: 10px; padding: 16px; max-width: 600px; }
+        .row { margin: 8px 0; }
+        button { background: #16a34a; color: white; border: none; padding: 10px 14px; border-radius: 6px; cursor: pointer; }
+        a.button { background: #2563eb; color: white; text-decoration: none; padding: 10px 14px; border-radius: 6px; }
+    </style>
+</head>
+<body>
+<h1>Dashboard</h1>
+
+<div class="card">
+    <div class="row">
+        <strong>Bienvenido:</strong> <span th:text="${nombre}">Nombre</span>
+    </div>
+    <div class="row">
+        <strong>Correo:</strong> <span th:text="${correo}">correo@ejemplo.com</span>
+    </div>
+    <div class="row">
+        <strong>Contador de sesión:</strong> <span th:text="${counter}">0</span>
+    </div>
+    <form th:action="@{/counter/increment}" method="post">
+        <button type="submit">Incrementar contador</button>
+        <a class="button" th:href="@{/register}">Editar perfil</a>
+    </form>
+    <p style="margin-top: 12px">
+        <a href="/hello">Probar endpoint /hello</a>
+    </p>
+    <p>
+        <a href="/">Inicio</a>
+    </p>
+    <p>
+        <small>Los datos se guardan en la sesión del navegador.</small>
+    </p>
+    
+</div>
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro</title>
+    <style>
+        body { font-family: system-ui, sans-serif; margin: 2rem; }
+        form { max-width: 420px; display: grid; gap: 12px; }
+        label { font-weight: 600; }
+        input { padding: 8px; border: 1px solid #ccc; border-radius: 6px; }
+        .error { color: #b00020; font-size: 0.9rem; }
+        .field { display: grid; gap: 4px; }
+        button { background: #2563eb; color: white; border: none; padding: 10px 14px; border-radius: 6px; cursor: pointer; }
+    </style>
+</head>
+<body>
+<h1>Formulario de Registro</h1>
+<form th:action="@{/register}" th:object="${userForm}" method="post">
+    <div class="field">
+        <label>Nombre</label>
+        <input type="text" th:field="*{nombre}" placeholder="Tu nombre" />
+        <div class="error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></div>
+    </div>
+
+    <div class="field">
+        <label>Correo</label>
+        <input type="email" th:field="*{correo}" placeholder="correo@ejemplo.com" />
+        <div class="error" th:if="${#fields.hasErrors('correo')}" th:errors="*{correo}"></div>
+    </div>
+
+    <div class="field">
+        <label>Contraseña</label>
+        <input type="password" th:field="*{contrasena}" placeholder="mínimo 6 caracteres" />
+        <div class="error" th:if="${#fields.hasErrors('contrasena')}" th:errors="*{contrasena}"></div>
+    </div>
+
+    <button type="submit">Registrarme</button>
+</form>
+
+<p><a th:href="@{/dashboard}">Ir al dashboard</a></p>
+</body>
+<script>
+// sin JS adicional, todo el manejo se hace en el servidor
+</script>
+</html>
